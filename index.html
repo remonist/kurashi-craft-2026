@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#faf7f2" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="作家リスト" />
+<title>滋賀・岐阜の作家／工房リスト ｜ くらしから</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf7f2;
+    --bg-2:#f3ede2;
+    --ink:#2c2a26;
+    --ink-soft:#5a544c;
+    --ink-mute:#8a8478;
+    --line:#e3dccf;
+    --accent:#6b7a52;
+    --accent-soft:#a8b58d;
+    --warm:#b56b3a;
+    --shiga:#7a8a5e;
+    --gifu:#a76b48;
+    --card:#ffffff;
+    --shadow: 0 1px 2px rgba(50,40,30,.04), 0 8px 24px rgba(50,40,30,.06);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);}
+  body{
+    font-family:"Noto Sans JP",system-ui,-apple-system,sans-serif;
+    font-weight:400;line-height:1.8;
+    font-feature-settings:"palt";-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:.15s}
+  a:hover{border-bottom-color:var(--accent)}
+  h1,h2,h3,h4{font-family:"Noto Serif JP",serif;font-weight:500;letter-spacing:.02em;color:var(--ink)}
+
+  /* ----- Header ----- */
+  header.hero{
+    padding:64px 24px 48px;
+    background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{max-width:1080px;margin:0 auto}
+  .kicker{font-size:12px;letter-spacing:.3em;color:var(--ink-mute);text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:clamp(28px,4.2vw,44px);line-height:1.4;margin:0 0 18px;font-weight:500}
+  .lead{color:var(--ink-soft);font-size:16px;max-width:62ch;margin:0 0 8px}
+  .meta{color:var(--ink-mute);font-size:13px;margin-top:18px}
+
+  /* ----- Layout ----- */
+  main{max-width:1080px;margin:0 auto;padding:48px 24px 96px}
+  section{margin:64px 0}
+  section.intro{margin-top:0}
+  h2{
+    font-size:clamp(22px,3vw,30px);
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;margin:0 0 28px;
+    display:flex;align-items:baseline;gap:14px;
+  }
+  h2 .num{font-family:"Noto Serif JP";color:var(--accent);font-size:.8em;font-weight:400}
+  h3{font-size:20px;margin:36px 0 14px;color:var(--ink)}
+  h4{font-size:16px;margin:14px 0 6px;font-weight:500}
+  p{margin:0 0 14px}
+
+  /* ----- Nav ----- */
+  nav.toc{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px 24px;margin:32px 0 8px;
+    box-shadow:var(--shadow);
+  }
+  nav.toc ol{margin:0;padding-left:1.2em;color:var(--ink-soft);font-size:14px}
+  nav.toc li{margin:4px 0}
+
+  /* ----- Cards ----- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin:18px 0;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .card-body{padding:24px 26px}
+  .card.featured{border-left:4px solid var(--warm);background:#fffaf3}
+
+  /* Card header band — gradient by category */
+  .band{
+    height:6px;width:100%;
+    background:linear-gradient(90deg, var(--accent-soft), #d8c79f);
+  }
+  .band.toh{background:linear-gradient(90deg,#a8835b,#d2b48c,#e0c9a6)}     /* 陶 */
+  .band.glass{background:linear-gradient(90deg,#7da6b5,#b4d4dc,#dde9eb)}     /* ガラス */
+  .band.wood{background:linear-gradient(90deg,#8b6b48,#b48a5e,#d6b48a)}      /* 木工 */
+  .band.washi{background:linear-gradient(90deg,#d6a55b,#e7c98f,#f3e2bf)}     /* 和紙照明 */
+  .band.urushi{background:linear-gradient(90deg,#7a3a25,#a25a3a,#c98864)}    /* 漆 */
+
+  .card .name{
+    font-family:"Noto Serif JP";font-size:20px;font-weight:500;
+    margin:0 0 4px;color:var(--ink);
+    display:flex;align-items:center;gap:12px;
+  }
+  .card .name img.favicon{
+    width:24px;height:24px;border-radius:4px;flex-shrink:0;
+  }
+  .card .sub{color:var(--ink-mute);font-size:13px;margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+  .tag{
+    font-size:11px;padding:3px 10px;border-radius:999px;
+    background:var(--bg-2);color:var(--ink-soft);letter-spacing:.05em;
+  }
+  .tag.shiga{background:#e8efde;color:#445a30}
+  .tag.gifu{background:#f3e3d6;color:#7a4520}
+  .tag.cat{background:#eceadf;color:#5a554a}
+  .tag.featured{background:#f6e3ce;color:#7a4520}
+  blockquote.philosophy{
+    margin:14px 0;padding:12px 18px;border-left:3px solid var(--accent-soft);
+    background:#f7f4ec;color:var(--ink-soft);
+    border-radius:0 8px 8px 0;font-size:14px;
+  }
+  .why{
+    background:#fff7e9;border:1px dashed #d8b984;border-radius:8px;
+    padding:10px 14px;font-size:13px;color:#6b4a16;margin-top:12px;
+  }
+  .why strong{color:#925f0f}
+
+  /* Action buttons */
+  .actions-row{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;
+    padding-top:14px;border-top:1px dashed var(--line);
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 13px;border-radius:8px;font-size:12.5px;
+    background:var(--bg-2);color:var(--ink-soft);
+    border:1px solid var(--line);transition:.15s;
+    border-bottom:1px solid var(--line);
+  }
+  .btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .btn.primary:hover{background:#000}
+  .btn.ig{background:#fbeae6;color:#a23a4a;border-color:#f2d4cc}
+  .btn.ig:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border-color:transparent}
+  .btn.image{background:#e6efe5;color:#3a6e3a;border-color:#cfe1cf}
+  .btn.image:hover{background:#3a6e3a;color:#fff;border-color:#3a6e3a}
+  .btn .icon{font-size:14px;line-height:1}
+
+  /* Hero image (highlights only) */
+  .hero-image{
+    width:100%;aspect-ratio:16/8;
+    background:#eee;
+    background-position:center;background-size:cover;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .hero-image .overlay{
+    position:absolute;left:0;right:0;bottom:0;
+    background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));
+    color:#fff;padding:14px 22px;font-size:12px;letter-spacing:.05em;
+  }
+  .hero-image .overlay a{color:#fff;border-bottom:1px solid rgba(255,255,255,.5)}
+
+  /* Region group */
+  .region-head{display:flex;align-items:center;gap:14px;margin:48px 0 8px}
+  .region-head .badge{
+    font-family:"Noto Serif JP";font-size:14px;
+    padding:4px 14px;border-radius:999px;letter-spacing:.1em;
+  }
+  .region-head .badge.shiga{background:var(--shiga);color:#fff}
+  .region-head .badge.gifu{background:var(--gifu);color:#fff}
+
+  /* Resources */
+  ul.resources{padding-left:1.2em;color:var(--ink-soft);font-size:14px}
+  ul.resources li{margin:6px 0}
+
+  /* Questions */
+  ol.questions{padding-left:1.2em}
+  ol.questions li{
+    margin:14px 0;color:var(--ink-soft);
+    background:var(--card);border:1px solid var(--line);
+    padding:14px 18px;border-radius:10px;list-style-position:outside;
+  }
+  ol.questions li strong{color:var(--ink);display:block;margin-bottom:4px;font-family:"Noto Serif JP";font-weight:500}
+
+  /* Action table */
+  table.actions-table{
+    width:100%;border-collapse:collapse;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow);font-size:14px;
+  }
+  table.actions-table th,table.actions-table td{
+    padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);
+  }
+  table.actions-table tr:last-child td{border-bottom:0}
+  table.actions-table th{background:var(--bg-2);font-weight:500;color:var(--ink)}
+  table.actions-table td:first-child{width:40px;color:var(--ink-mute);font-family:"Noto Serif JP"}
+
+  footer{
+    max-width:1080px;margin:0 auto;padding:32px 24px 64px;
+    color:var(--ink-mute);font-size:13px;text-align:center;
+    border-top:1px solid var(--line);
+  }
+
+  .pill-now{
+    display:inline-block;background:#c3502b;color:#fff;
+    font-size:11px;padding:2px 10px;border-radius:4px;
+    letter-spacing:.1em;margin-left:8px;vertical-align:middle;
+  }
+
+  details.deep{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:0;margin:14px 0;
+    box-shadow:var(--shadow);
+  }
+  details.deep summary{
+    padding:18px 24px;cursor:pointer;
+    font-family:"Noto Serif JP";font-size:18px;font-weight:500;
+    list-style:none;display:flex;justify-content:space-between;align-items:center;
+  }
+  details.deep summary::-webkit-details-marker{display:none}
+  details.deep summary::after{content:"＋";color:var(--accent);font-size:20px}
+  details.deep[open] summary::after{content:"−"}
+  details.deep > div{padding:0 24px 24px;border-top:1px solid var(--line)}
+
+  /* Tip box */
+  .tip{
+    background:#f0eee5;border-radius:10px;padding:14px 18px;
+    font-size:13px;color:var(--ink-soft);margin:16px 0;
+    border-left:3px solid var(--accent-soft);
+  }
+  .tip strong{color:var(--ink)}
+
+  /* ===== Mobile (≤768px) ===== */
+  @media (max-width:768px){
+    body{line-height:1.75;font-size:15px}
+    header.hero{padding:36px 18px 28px}
+    .kicker{font-size:11px;letter-spacing:.25em;margin-bottom:10px}
+    h1{font-size:26px;line-height:1.45;margin:0 0 14px}
+    .lead{font-size:14.5px}
+    .meta{font-size:12px}
+
+    main{padding:28px 16px 56px}
+    section{margin:44px 0}
+    h2{font-size:21px;padding-bottom:10px;margin:0 0 22px;gap:10px}
+    h3{font-size:17px;margin:28px 0 12px}
+
+    nav.toc{padding:16px 18px;border-radius:12px}
+    nav.toc ol{font-size:14px;padding-left:1.1em}
+    nav.toc li{margin:8px 0}
+    nav.toc a{padding:4px 0;display:inline-block}
+
+    .tip{font-size:12.5px;padding:12px 14px;line-height:1.7}
+
+    /* Cards */
+    .card{margin:14px 0;border-radius:12px}
+    .card-body{padding:18px 16px}
+    .card .name{font-size:17px;gap:10px;line-height:1.4;flex-wrap:wrap}
+    .card .name img.favicon{width:22px;height:22px}
+    .card .sub{font-size:12px;margin-bottom:12px}
+    .tags{gap:5px}
+    .tag{font-size:10.5px;padding:3px 9px}
+
+    blockquote.philosophy{font-size:13px;padding:10px 14px;margin:12px 0}
+    .why{font-size:12.5px;padding:10px 12px;line-height:1.65}
+
+    /* Action buttons — bigger tap targets */
+    .actions-row{gap:6px;margin-top:14px;padding-top:12px}
+    .btn{
+      padding:9px 12px;font-size:12.5px;border-radius:8px;
+      min-height:38px;
+    }
+
+    /* Hero image (highlights) */
+    .hero-image{aspect-ratio:16/9}
+    .hero-image .overlay{padding:10px 14px;font-size:11px;line-height:1.5}
+
+    /* Region badges */
+    .region-head{margin:36px 0 6px}
+    .region-head .badge{font-size:13px;padding:4px 12px}
+
+    /* Resources */
+    ul.resources{font-size:13.5px;padding-left:1.1em}
+    details.deep summary{padding:14px 18px;font-size:16px}
+    details.deep > div{padding:0 18px 18px}
+
+    /* Questions */
+    ol.questions{padding-left:1.1em}
+    ol.questions li{padding:12px 14px;font-size:14px;line-height:1.7}
+
+    /* Action table → stacked cards on mobile */
+    table.actions-table thead{display:none}
+    table.actions-table,table.actions-table tbody,table.actions-table tr,table.actions-table td{
+      display:block;width:100%;
+    }
+    table.actions-table{
+      background:transparent;border:none;box-shadow:none;
+      border-radius:0;overflow:visible;
+    }
+    table.actions-table tr{
+      background:var(--card);border:1px solid var(--line);
+      border-radius:12px;margin-bottom:12px;padding:14px 16px;
+      box-shadow:var(--shadow);
+    }
+    table.actions-table td{
+      padding:4px 0;border:none;font-size:14px;
+    }
+    table.actions-table td:first-child{
+      width:auto;font-size:11px;letter-spacing:.2em;
+      color:var(--ink-mute);text-transform:uppercase;margin-bottom:4px;
+    }
+    table.actions-table td:first-child::before{content:"#"}
+
+    footer{padding:28px 18px 56px;font-size:12px;line-height:1.7}
+
+    .pill-now{font-size:10px;padding:2px 8px;display:inline-block;margin-top:4px}
+  }
+
+  /* ===== Small phones (≤380px) ===== */
+  @media (max-width:380px){
+    h1{font-size:23px}
+    main{padding:24px 14px 48px}
+    .card-body{padding:16px 14px}
+    .btn{font-size:12px;padding:8px 10px}
+  }
+
+  /* ===== Sticky floating "back to top" on mobile ===== */
+  #toTop{
+    display:none;
+    position:fixed;right:14px;bottom:14px;
+    width:44px;height:44px;border-radius:50%;
+    background:rgba(44,42,38,.85);color:#fff;
+    text-decoration:none;border:none;
+    align-items:center;justify-content:center;
+    font-size:20px;line-height:1;
+    box-shadow:0 4px 14px rgba(0,0,0,.2);
+    z-index:100;cursor:pointer;
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+  }
+  @media (max-width:768px){#toTop{display:flex}}
+  #toTop:hover{background:#000}
+
+  /* Reduce motion preference */
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">滋賀 × 岐阜 ｜ 暮らしから始める家づくり</div>
+    <h1>一つひとつにこだわる、<br />ふたりの作家リスト</h1>
+    <p class="lead">家ではなく「暮らし」を設計する。私たちが選ぶ食器も照明も家具も、地続きの土地で、誰かの手から生まれてきたもので満たしたい。</p>
+    <p class="lead">これは、その出発点にある作家・工房を俯瞰するためのページです。買い物リストではなく、<strong>"好みの輪郭を彫り出していく叩き台"</strong> として使ってください。</p>
+    <p class="meta">作成日：2026-05-05 ／ v2（画像・SNSリンク追加）</p>
+  </div>
+</header>
+
+<main>
+
+<section class="intro">
+  <nav class="toc">
+    <ol>
+      <li><a href="#highlights">最初に見てほしい3人</a></li>
+      <li><a href="#shiga">滋賀の作家・工房</a></li>
+      <li><a href="#gifu">岐阜の作家・工房</a></li>
+      <li><a href="#resources">使えるまとめサイト</a></li>
+      <li><a href="#questions">ふたりで答えたい5つの問い</a></li>
+      <li><a href="#actions">次のアクション</a></li>
+    </ol>
+  </nav>
+  <div class="tip">
+    <strong>ボタンの見方：</strong>
+    各カードには <span class="btn" style="padding:2px 8px;font-size:11px;display:inline-flex;vertical-align:middle">🌐 公式</span>
+    <span class="btn ig" style="padding:2px 8px;font-size:11px;display:inline-flex;vertical-align:middle">📷 Instagram</span>
+    <span class="btn image" style="padding:2px 8px;font-size:11px;display:inline-flex;vertical-align:middle">🖼 画像を見る</span>
+    などのボタンを配置しています。「画像を見る」を押すと、その作家の作品写真がGoogle画像検索ですぐ確認できます。Instagramは作品の最新の様子・展示情報が一番リアルに見える場所です。
+  </div>
+</section>
+
+<!-- ============ HIGHLIGHTS ============ -->
+<section id="highlights">
+  <h2><span class="num">01</span>最初に見てほしい3人</h2>
+  <p style="color:var(--ink-soft)">大量のリストを眺める前に、コンセプトと最も強く響き合うと感じた3人から。それぞれ違う形で「土地と繋がる暮らし」「歳を重ねる家」を体現しています。</p>
+
+  <!-- Highlight 1: glass imeca -->
+  <article class="card featured">
+    <div class="hero-image" style="background-image:url('https://image.thum.io/get/width/1200/crop/600/noanimate/https://www.glass-imeca.net/');background-color:#cfe0e6;">
+      <div class="overlay">公式サイト glass-imeca.net のプレビュー｜<a href="https://www.glass-imeca.net/" target="_blank" rel="noopener">サイトを開く →</a></div>
+    </div>
+    <div class="card-body">
+      <div class="tags">
+        <span class="tag featured">★ ハイライト</span>
+        <span class="tag shiga">滋賀／大津</span>
+        <span class="tag cat">ガラス</span>
+      </div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=glass-imeca.net&sz=64" alt="" />
+        神永 朱美 — glass imeca
+      </p>
+      <p class="sub">琵琶湖の水草で着色する「琵琶湖彩（びわこいろ）」</p>
+      <p>大津のガラス工房（2017年設立）。<strong>琵琶湖の水草から色を取り出して</strong>ガラスに移すというオリジナルブランド「琵琶湖彩」を持つ。"土地から色をもらう" という発想そのものが、私たちのコンセプトと正面から重なる。アクセサリー／ランプシェード／食器を制作。</p>
+      <div class="why"><strong>なぜ私たちに響くか：</strong>「繋がりを感じる暮らし（自然・土地）」の最良の体現候補。家のどこか一点に、滋賀の湖の色を持ち込めると、家全体の物語が立ち上がる。</div>
+      <div class="actions-row">
+        <a class="btn primary" href="https://www.glass-imeca.net/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn ig" href="https://www.instagram.com/glass_imeca/" target="_blank" rel="noopener"><span class="icon">📷</span>@glass_imeca</a>
+        <a class="btn image" href="https://www.google.com/search?q=glass+imeca+%E7%A5%9E%E6%B0%B8%E6%9C%B1%E7%BE%8E+%E7%90%B5%E7%90%B6%E6%B9%96%E5%BD%A9&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+        <a class="btn" href="https://www.biwako.info/person-group/1133/" target="_blank" rel="noopener"><span class="icon">📰</span>琵琶故知新の取材記事</a>
+        <a class="btn" href="https://www.isekigroup.co.jp/interview9/" target="_blank" rel="noopener"><span class="icon">📰</span>井関産業インタビュー</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Highlight 2: 安土草多 -->
+  <article class="card featured">
+    <div class="hero-image" style="background-image:url('https://image.thum.io/get/width/1200/crop/600/noanimate/https://s-azuchi.com/');background-color:#e2d6c2;">
+      <div class="overlay">公式サイト s-azuchi.com のプレビュー｜<a href="https://s-azuchi.com/" target="_blank" rel="noopener">サイトを開く →</a></div>
+    </div>
+    <div class="card-body">
+      <div class="tags">
+        <span class="tag featured">★ ハイライト</span>
+        <span class="tag gifu">岐阜／飛騨高山</span>
+        <span class="tag cat">ガラス／照明</span>
+      </div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=s-azuchi.com&sz=64" alt="" />
+        安土 草多（あづち そうた）
+      </p>
+      <p class="sub">"魔法のランプ" と評される吹きガラスのペンダントライト</p>
+      <p>父・忠久さんが始めた吹きガラスを継いだ二代目。22歳で道に入り、2002年に飛騨高山の丘に築窯。吹きガラスならではの<strong>波打つ表面の紋様</strong>が、灯すと揺らぎのある光の道をつくる。Instagramフォロワー2.3万人超。</p>
+      <blockquote class="philosophy">「何気なくそこに在る、そんなモノが作れればと思いながら、ただただつくり続ける毎日」<br /><span style="font-size:12px;color:var(--ink-mute)">— 安土草多</span></blockquote>
+      <div class="why"><strong>なぜ私たちに響くか：</strong>「光・風・空気・視線の道」という感覚レイヤーに、照明という形でいちばん効く。父から子へ、土地に築く工房——"歳を重ねる" 価値観とも一致。<strong>家のメイン照明候補として早めに実物に触れに行きたい。</strong></div>
+      <div class="actions-row">
+        <a class="btn primary" href="https://s-azuchi.com/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn ig" href="https://www.instagram.com/s_azuchi/" target="_blank" rel="noopener"><span class="icon">📷</span>@s_azuchi</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E5%AE%89%E5%9C%9F%E8%8D%89%E5%A4%9A+%E3%83%9A%E3%83%B3%E3%83%80%E3%83%B3%E3%83%88%E3%83%A9%E3%82%A4%E3%83%88+%E5%90%B9%E3%81%8D%E3%82%AC%E3%83%A9%E3%82%B9&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+        <a class="btn" href="https://s-azuchi.com/stockist/" target="_blank" rel="noopener"><span class="icon">🛒</span>取扱店舗一覧</a>
+        <a class="btn" href="https://discoverjapan-web.com/article/139208" target="_blank" rel="noopener"><span class="icon">📰</span>Discover Japan</a>
+        <a class="btn" href="https://story.nakagawa-masashichi.jp/46329" target="_blank" rel="noopener"><span class="icon">📰</span>中川政七商店 読みもの</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Highlight 3: オークヴィレッジ -->
+  <article class="card featured">
+    <div class="hero-image" style="background-image:url('https://image.thum.io/get/width/1200/crop/600/noanimate/https://www.oakv.co.jp/');background-color:#d6c9a9;">
+      <div class="overlay">公式サイト oakv.co.jp のプレビュー｜<a href="https://www.oakv.co.jp/" target="_blank" rel="noopener">サイトを開く →</a></div>
+    </div>
+    <div class="card-body">
+      <div class="tags">
+        <span class="tag featured">★ ハイライト</span>
+        <span class="tag gifu">岐阜／飛騨高山</span>
+        <span class="tag cat">家具・木工</span>
+      </div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=oakv.co.jp&sz=64" alt="" />
+        オークヴィレッジ
+      </p>
+      <p class="sub">「100年使える家具、100年住み継ぐ住まい」（1974年創業）</p>
+      <p>飛騨高山の家具・木造建築の会社。釘を使わない<strong>木組み</strong>の伝統技術と自然塗料で、世代をまたいで住み継ぐことを前提にした家具・住まいをつくる。"会社" だが思想性は作家工房に近い。</p>
+      <blockquote class="philosophy">「100年かかって育った木は、100年使えるものに」</blockquote>
+      <div class="why"><strong>なぜ私たちに響くか：</strong>「自然素材と共に歳を重ねる家」とそのまま重なる思想。ダイニングテーブルなど "家の中心の一点" に投資する候補。</div>
+      <div class="actions-row">
+        <a class="btn primary" href="https://www.oakv.co.jp/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn ig" href="https://www.instagram.com/oakvillage_official/" target="_blank" rel="noopener"><span class="icon">📷</span>@oakvillage_official</a>
+        <a class="btn ig" href="https://www.instagram.com/oakvillage_shop_official/" target="_blank" rel="noopener"><span class="icon">📷</span>ショップ公式</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E3%82%AA%E3%83%BC%E3%82%AF%E3%83%B4%E3%82%A3%E3%83%AC%E3%83%83%E3%82%B8+%E5%AE%B6%E5%85%B7&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ 滋賀 ============ -->
+<section id="shiga">
+  <div class="region-head">
+    <span class="badge shiga">滋賀</span>
+  </div>
+  <h2 style="margin-top:8px"><span class="num">02</span>滋賀の作家・工房</h2>
+  <p style="color:var(--ink-soft)">陶（信楽）／ガラス／木工。信楽は<strong>毎年5月2〜5日の信楽作家市</strong>で150名超の作家を一気に見られる、事実上の名鑑がある産地。</p>
+
+  <h3>陶 — 信楽焼まわり</h3>
+
+  <article class="card">
+    <div class="band toh"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag shiga">滋賀／信楽</span><span class="tag cat">陶</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=furutani.handcrafted.jp&sz=64" alt="" />
+        古谷 浩一 — 古谷製陶所
+      </p>
+      <p class="sub">3代目。粉引・鉄釉。Instagramフォロワー5.4万人超</p>
+      <p>1971年、父の代から続く窯元。粉引きの白い器にこだわり、すべて手作業で制作。<strong>"使われてこそ"</strong> の素朴で力強い器。基本の型は受け継ぎ、最後のディテールは自分の感覚で調整。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://furutani.handcrafted.jp/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式 / オンラインストア</a>
+        <a class="btn ig" href="https://www.instagram.com/hirokazu_furutani/" target="_blank" rel="noopener"><span class="icon">📷</span>@hirokazu_furutani</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E5%8F%A4%E8%B0%B7%E8%A3%BD%E9%99%B6%E6%89%80+%E5%99%A8&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+        <a class="btn" href="https://biwacommon.com/cat004/furutanipottery01/" target="_blank" rel="noopener"><span class="icon">📰</span>取材記事</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band toh"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag shiga">滋賀／信楽</span><span class="tag cat">陶</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=instagram.com&sz=64" alt="" />
+        藤原 純（じゅん） — 古仙堂
+      </p>
+      <p class="sub">古仙堂4代目／2013年 信楽焼伝統工芸士／"藤原ブルー"</p>
+      <p>1979年生まれ、信楽窯業技術試験場 大物ロクロ科出身。釉薬の表情と焼き加減でひとつひとつ表情が異なる<strong>「碧（あお）」</strong>は、色の揺らぎと深みのある輝きから「藤原ブルー」と親しまれている。普段使いの食器〜花器〜オブジェまで幅広い。</p>
+      <blockquote class="philosophy">家業を継ぐ4代目／代々の土と釉薬／唯一無二の色</blockquote>
+      <div class="actions-row">
+        <a class="btn ig" href="https://www.instagram.com/jin0815/" target="_blank" rel="noopener"><span class="icon">📷</span>@jin0815</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E8%97%A4%E5%8E%9F%E7%B4%94+%E4%BF%A1%E6%A5%BD+%E8%97%A4%E5%8E%9F%E3%83%96%E3%83%AB%E3%83%BC&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+        <a class="btn" href="https://otonayaki.com/collections/kosendo" target="_blank" rel="noopener"><span class="icon">🛒</span>取扱（大人の焼き物）</a>
+        <a class="btn" href="https://kiyomin-muu.blog.jp/archives/36567281.html" target="_blank" rel="noopener"><span class="icon">📰</span>独占インタビュー</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band toh"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag shiga">滋賀／信楽</span><span class="tag cat">陶</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=utsuwa-shigoto.jp&sz=64" alt="" />
+        村上 直子・白井 隆仁 — 器のしごと
+      </p>
+      <p class="sub">2007年に信楽でアトリエ＆ギャラリーを開設。Instagramフォロワー2万人</p>
+      <p>夫婦で共同制作。<strong>村上直子</strong>は温かみのある食器・オブジェ。<strong>白井隆仁</strong>は陶のブローチや立体作品など、花や草の自然モチーフを多用。2021年には2号店「もうひとつの器のしごと」も開設。</p>
+      <blockquote class="philosophy">二人で作る／植物・自然のモチーフ／工房訪問可</blockquote>
+      <div class="actions-row">
+        <a class="btn primary" href="https://utsuwa-shigoto.jp/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn ig" href="https://www.instagram.com/utsuwa_no_shigoto/" target="_blank" rel="noopener"><span class="icon">📷</span>@utsuwa_no_shigoto</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E5%99%A8%E3%81%AE%E3%81%97%E3%81%94%E3%81%A8+%E6%9D%91%E4%B8%8A%E7%9B%B4%E5%AD%90+%E7%99%BD%E4%BA%95%E9%9A%86%E4%BB%81&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+        <a class="btn" href="https://utsuwa-shigoto.jp/shoplist/" target="_blank" rel="noopener"><span class="icon">🛒</span>取扱店一覧</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band toh"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag shiga">滋賀／信楽</span><span class="tag cat">陶</span></div>
+      <p class="name">宇田 隆和</p>
+      <p class="sub">信楽焼の伝統工芸士</p>
+      <p>高度なろくろ技術。マットな質感の中に温度感のある作風。</p>
+      <blockquote class="philosophy">伝統技術の正統／道具としての器</blockquote>
+      <div class="actions-row">
+        <a class="btn image" href="https://www.google.com/search?q=%E5%AE%87%E7%94%B0%E9%9A%86%E5%92%8C+%E4%BF%A1%E6%A5%BD%E7%84%BC&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+        <a class="btn" href="https://www.google.com/search?q=%E5%AE%87%E7%94%B0%E9%9A%86%E5%92%8C+%E4%BF%A1%E6%A5%BD%E7%84%BC" target="_blank" rel="noopener"><span class="icon">🔍</span>Web情報を調べる</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band toh"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag shiga">滋賀／信楽</span><span class="tag cat">陶</span></div>
+      <p class="name">安見 麻紀・安見 勇人 — 安見工房</p>
+      <p class="sub">夫婦で作陶。信楽作家市にも出展</p>
+      <p>絵付けと白い素材の境目がにじむ作風で、<strong>「水墨画のよう」</strong>と評されている。</p>
+      <blockquote class="philosophy">余白の美／にじみ／夫婦共作</blockquote>
+      <div class="actions-row">
+        <a class="btn image" href="https://www.google.com/search?q=%E5%AE%89%E8%A6%8B%E5%B7%A5%E6%88%BF+%E4%BF%A1%E6%A5%BD&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+        <a class="btn" href="https://www.google.com/search?q=%E5%AE%89%E8%A6%8B%E9%BA%BB%E7%B4%80+%E5%AE%89%E8%A6%8B%E5%8B%87%E4%BA%BA+%E4%BF%A1%E6%A5%BD" target="_blank" rel="noopener"><span class="icon">🔍</span>Web情報</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band toh"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag shiga">滋賀／信楽</span><span class="tag cat">陶</span></div>
+      <p class="name">久保 雅裕 — 東月窯</p>
+      <p class="sub">KOHNOで上位に挙げられる窯元の一つ</p>
+      <div class="actions-row">
+        <a class="btn image" href="https://www.google.com/search?q=%E6%9D%B1%E6%9C%88%E7%AA%AF+%E4%B9%85%E4%BF%9D%E9%9B%85%E8%A3%95+%E4%BF%A1%E6%A5%BD&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+        <a class="btn" href="https://kohno-onlineshop.com/blog/shigaraki-ware-recommendation/" target="_blank" rel="noopener"><span class="icon">📰</span>KOHNOまとめ記事</a>
+      </div>
+    </div>
+  </article>
+
+  <p style="color:var(--ink-mute);font-size:14px;margin-top:24px">
+    👉 上記は氷山の一角。<a href="https://www.shigaraki-sakkaichi.com/exhibition2026.html" target="_blank" rel="noopener">信楽作家市2026 出展者一覧</a>を眺めて、写真で惹かれる作家をピックアップするのが一番早い。
+  </p>
+
+  <h3>ガラス</h3>
+
+  <article class="card">
+    <div class="band glass"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag shiga">滋賀／大津</span><span class="tag cat">ガラス</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=glass-imeca.net&sz=64" alt="" />
+        glass imeca（神永 朱美）
+      </p>
+      <p>大津市。<strong>琵琶湖の水草で着色する</strong>オリジナルブランド「琵琶湖彩」を持つ。<a href="#highlights">→ ハイライトに詳述</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band glass"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag shiga">滋賀</span><span class="tag cat">ガラス</span></div>
+      <p class="name">YANEURA — 林 和浩</p>
+      <p>古民家リノベの工房。<strong>キノコや鳥</strong>など自然をモチーフにした作品。</p>
+      <div class="actions-row">
+        <a class="btn image" href="https://www.google.com/search?q=YANEURA+%E6%9E%97%E5%92%8C%E6%B5%A9+%E3%82%AC%E3%83%A9%E3%82%B9&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+        <a class="btn" href="https://www.shigaliving.co.jp/city/life/25627.html" target="_blank" rel="noopener"><span class="icon">📰</span>リビング滋賀の紹介</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band glass"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag shiga">滋賀</span><span class="tag cat">ガラス</span></div>
+      <p class="name">サブロウ／神通硝子製作所</p>
+      <p>ガラスの食器制作・販売。2023年から体験も開始。</p>
+      <div class="actions-row">
+        <a class="btn ig" href="https://www.instagram.com/saburo1976/" target="_blank" rel="noopener"><span class="icon">📷</span>@saburo1976</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E3%82%B5%E3%83%96%E3%83%AD%E3%82%A6+%E7%A5%9E%E9%80%9A%E7%A1%9D%E5%AD%90+%E3%82%AC%E3%83%A9%E3%82%B9&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band glass"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag shiga">滋賀／近江八幡</span><span class="tag cat">ガラス</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=e-giyaman.sakura.ne.jp&sz=64" alt="" />
+        ガラス工房ぎやまん
+      </p>
+      <p>近江八幡。販売と体験。家族で訪問できる。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://e-giyaman.sakura.ne.jp/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E3%82%AC%E3%83%A9%E3%82%B9%E5%B7%A5%E6%88%BF%E3%81%8E%E3%82%84%E3%81%BE%E3%82%93+%E8%BF%91%E6%B1%9F%E5%85%AB%E5%B9%A1&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band glass"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag shiga">滋賀／長浜</span><span class="tag cat">ガラス</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=kurokabe.co.jp&sz=64" alt="" />
+        黒壁スクエア
+      </p>
+      <p>"ガラスの街・長浜" の中核。複数のガラス作家・体験施設・ギャラリーが集積。家族で半日訪問するのに向く。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://www.kurokabe.co.jp/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E9%BB%92%E5%A3%81%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2+%E3%82%AC%E3%83%A9%E3%82%B9&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <h3>木工・家具</h3>
+
+  <p style="color:var(--ink-mute);font-size:14px">
+    滋賀の "作家性のある木工" は数が限られる。<strong>建築側で県内製材＋飛騨や全国の作家家具を組み合わせる</strong> のが現実解になりそう。
+  </p>
+
+  <article class="card">
+    <div class="band wood"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag shiga">滋賀／近江八幡</span><span class="tag cat">木工</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=kus5.com&sz=64" alt="" />
+        kus furniture（クシュ）
+      </p>
+      <p class="sub">2009年、近江八幡で創業</p>
+      <p>木工家具・リフォーム・木工教室を併設。「人々の願いを形にする」がコンセプト。チェア・ベンチ・テーブル・収納まで。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://kus5.com/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn image" href="https://www.google.com/search?q=kus+furniture+%E8%BF%91%E6%B1%9F%E5%85%AB%E5%B9%A1&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band wood"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag shiga">滋賀</span><span class="tag cat">木工</span></div>
+      <p class="name">滋賀のその他の木工所</p>
+      <p>Sal-furniture（佐野木工房・大津） ／ 石盛木工（長浜） ／ tanaka wooden works（東近江） ／ 宮川木工所（米原） ／ たわだ家具（長浜） ／ 島田家具工芸 Pure Style（近江八幡）</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://kagu-koubou.com/shiga/" target="_blank" rel="noopener"><span class="icon">📚</span>滋賀の家具工房一覧（Ko-Bo-）</a>
+      </div>
+    </div>
+  </article>
+
+  <h3>体験できるイベント</h3>
+  <ul class="resources">
+    <li><strong>信楽作家市</strong> 2026年5月2日(土)〜5日(火祝) ／ 滋賀県立陶芸の森 <span class="pill-now">本日まで</span></li>
+    <li><strong>しがらき駅前陶器市</strong> 2026年4月29日〜5月6日</li>
+    <li><strong>信楽陶器まつり</strong> 例年秋（10月）</li>
+    <li><strong>しがらき森のクラフトフェスタ</strong> 女性クリエーター中心の陶フェス</li>
+  </ul>
+</section>
+
+<!-- ============ 岐阜 ============ -->
+<section id="gifu">
+  <div class="region-head">
+    <span class="badge gifu">岐阜</span>
+  </div>
+  <h2 style="margin-top:8px"><span class="num">03</span>岐阜の作家・工房</h2>
+  <p style="color:var(--ink-soft)">陶（美濃焼）／ガラス／和紙照明／木工（飛騨）／漆（飛騨春慶）。<strong>食器も照明も家具も漆も</strong>、岐阜だけで一通り揃ってしまうほど工芸の層が厚い。</p>
+
+  <h3>陶 — 美濃焼</h3>
+  <p style="color:var(--ink-mute);font-size:14px">岐阜南部・東濃地方（土岐・多治見・瑞浪・恵那）が産地。志野・織部・黄瀬戸・粉引など、<strong>作風の幅が極めて広い</strong>のが特徴。</p>
+
+  <article class="card">
+    <div class="band toh"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／土岐</span><span class="tag cat">陶</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=sinkougama.com&sz=64" alt="" />
+        田中 一亮 — 伸光窯
+      </p>
+      <p class="sub">1895年（明治28年）創業 / 5代目 / 志野・織部中心</p>
+      <p>130年以上続く老舗の5代目。<strong>大量生産せず</strong>、土練り→成形→乾燥→素焼き→加飾→施釉→本焼きの全工程を熟練職人の手と目で。志野・織部を中心に、現代の食卓に合うデザインを継ぐ。</p>
+      <blockquote class="philosophy">老舗を背負う5代目／"使いやすさ × デザイン性" の両立</blockquote>
+      <div class="actions-row">
+        <a class="btn primary" href="https://sinkougama.com/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn ig" href="https://www.instagram.com/sinkougama/" target="_blank" rel="noopener"><span class="icon">📷</span>@sinkougama</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E4%BC%B8%E5%85%89%E7%AA%AF+%E7%BE%8E%E6%BF%83%E7%84%BC&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+        <a class="btn" href="https://sinkougama.stores.jp/" target="_blank" rel="noopener"><span class="icon">🛒</span>オンラインストア</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band toh"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜</span><span class="tag cat">陶</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=ko-hyo.com&sz=64" alt="" />
+        カネコ小兵製陶所
+      </p>
+      <p class="sub">2021年で創業100年。Instagramフォロワー1.4万人</p>
+      <p>「くらしの中へ"小さな"しあわせを届けるやきものづくり」。代表作 <strong>「ぎやまん陶」</strong> は、ガラスのような透明感と漆の溜め塗りのような色合いを陶器で表現する独特のシリーズ。</p>
+      <blockquote class="philosophy">異素材（ガラス・漆）の質感を陶で翻訳する／百年企業の挑戦</blockquote>
+      <div class="actions-row">
+        <a class="btn primary" href="https://www.ko-hyo.com/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn ig" href="https://www.instagram.com/kanekokohyo/" target="_blank" rel="noopener"><span class="icon">📷</span>@kanekokohyo</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E3%81%8E%E3%82%84%E3%81%BE%E3%82%93%E9%99%B6+%E3%82%AB%E3%83%8D%E3%82%B3%E5%B0%8F%E5%85%B5&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+        <a class="btn" href="https://store.ko-hyo.com/" target="_blank" rel="noopener"><span class="icon">🛒</span>公式オンラインストア</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band toh"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜</span><span class="tag cat">陶</span></div>
+      <p class="name">ふくべ窯</p>
+      <p>精炻器（せいせっき）の柔らかな絵付け。どこかエキゾチックな雰囲気。</p>
+      <div class="actions-row">
+        <a class="btn image" href="https://www.google.com/search?q=%E3%81%B5%E3%81%8F%E3%81%B9%E7%AA%AF+%E7%BE%8E%E6%BF%83%E7%84%BC&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band toh"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／土岐</span><span class="tag cat">陶</span></div>
+      <p class="name">南窯（土岐市駄知町）</p>
+      <p>創業50年。織部・志野・粉引・赤絵・安南風呉須絵 など、美濃焼の伝統的な作風を網羅する手づくり工房。</p>
+      <div class="actions-row">
+        <a class="btn image" href="https://www.google.com/search?q=%E5%8D%97%E7%AA%AF+%E5%9C%9F%E5%B2%90+%E9%A7%84%E7%9F%A5+%E7%BE%8E%E6%BF%83%E7%84%BC&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band toh"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／土岐</span><span class="tag cat">陶</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=fudogama.com&sz=64" alt="" />
+        不動窯（ふどうがま）
+      </p>
+      <p>織部・黒織部・粉引・黄瀬戸など伝統に学びつつ、<strong>モダンなライフスタイルに馴染む</strong>器づくり。</p>
+      <blockquote class="philosophy">伝統 → 現代生活への翻訳</blockquote>
+      <div class="actions-row">
+        <a class="btn primary" href="https://fudogama.com/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E4%B8%8D%E5%8B%95%E7%AA%AF+%E5%9C%9F%E5%B2%90+%E7%BE%8E%E6%BF%83%E7%84%BC&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <p style="color:var(--ink-mute);font-size:14px;margin-top:24px">
+    👉 美濃焼は窯元・作家が圧倒的に多い。まず<a href="https://shop.oribe-minoyaki.com/c/creator" target="_blank" rel="noopener">織部 Online Store の作家／窯元ページ</a>で写真を流し見て、好みのトーン（白系／土物／織部緑／鉄絵 etc.）を絞ると効率的。
+  </p>
+
+  <h3>ガラス・照明</h3>
+
+  <article class="card">
+    <div class="band glass"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／飛騨高山</span><span class="tag cat">ガラス／照明</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=s-azuchi.com&sz=64" alt="" />
+        安土 草多（あづち そうた）
+      </p>
+      <p>父から継ぐ吹きガラス。"魔法のランプ" と評されるペンダントライトが代表作。<a href="#highlights">→ ハイライトに詳述</a></p>
+    </div>
+  </article>
+
+  <h3>和紙照明 — 美濃和紙</h3>
+  <p style="color:var(--ink-mute);font-size:14px">美濃和紙は1300年の歴史。本美濃紙はユネスコ無形文化遺産（2014年登録）。<strong>和紙照明は岐阜が国内随一の集積地</strong>。</p>
+
+  <article class="card">
+    <div class="band washi"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／美濃市</span><span class="tag cat">照明・和紙</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=akarikan.jp&sz=64" alt="" />
+        彩光デザイン／あかり館 彩
+      </p>
+      <p class="sub">岐阜県美濃市・うだつのあがる町並みに直営店</p>
+      <p>インテリア和紙照明専門店。<strong>古来の提灯技術を現代住宅向けに再構成</strong>。実店舗あり、訪問しやすい。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://www.akarikan.jp/" target="_blank" rel="noopener"><span class="icon">🌐</span>あかり館 彩</a>
+        <a class="btn" href="https://saiko-de.co.jp/" target="_blank" rel="noopener"><span class="icon">🏢</span>彩光デザイン本社</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E3%81%82%E3%81%8B%E3%82%8A%E9%A4%A8+%E5%BD%A9+%E7%BE%8E%E6%BF%83%E5%92%8C%E7%B4%99+%E7%85%A7%E6%98%8E&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band washi"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／美濃地方</span><span class="tag cat">照明・和紙</span></div>
+      <p class="name">Fores（フォーレス）</p>
+      <p>楮の加工 → 紙漉き → フレーム加工までを<strong>美濃地方で一貫生産</strong>。和モダン照明の代表格。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://www.shibatasyoumei.com/category/item/m_fores" target="_blank" rel="noopener"><span class="icon">🛒</span>取扱店（シバタ照明）</a>
+        <a class="btn image" href="https://www.google.com/search?q=Fores+%E7%BE%8E%E6%BF%83%E5%92%8C%E7%B4%99+%E7%85%A7%E6%98%8E&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band washi"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜</span><span class="tag cat">和紙</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=kaminoshigoto.net&sz=64" alt="" />
+        カミノシゴト（MINO WASHI）
+      </p>
+      <p>美濃和紙職人と組んで現代の暮らしに合う製品を企画。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://kaminoshigoto.net/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E3%82%AB%E3%83%9F%E3%83%8E%E3%82%B7%E3%82%B4%E3%83%88+%E7%BE%8E%E6%BF%83%E5%92%8C%E7%B4%99&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band washi"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜</span><span class="tag cat">照明・和紙</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=ozeki-lantern.co.jp&sz=64" alt="" />
+        オゼキ（岐阜提灯）
+      </p>
+      <p>老舗提灯メーカー。<strong>イサム・ノグチ「AKARI」シリーズの製造元</strong>として世界的に知られる。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://www.ozeki-lantern.co.jp/interior/index.html" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E3%82%AA%E3%82%BC%E3%82%AD+AKARI+%E3%82%A4%E3%82%B5%E3%83%A0%E3%83%BB%E3%83%8E%E3%82%B0%E3%83%81&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <h3>木工・家具 — 飛騨高山</h3>
+  <p style="color:var(--ink-mute);font-size:14px">飛騨は日本屈指の家具産地。"作家もの" と "メーカー" の境目が曖昧で、<strong>職人デザイナーが多数所属する企業群</strong>が中心。</p>
+
+  <article class="card">
+    <div class="band wood"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／飛騨</span><span class="tag cat">家具・木工</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=oakv.co.jp&sz=64" alt="" />
+        オークヴィレッジ
+      </p>
+      <p>「100年使える家具、100年住み継ぐ住まい」<a href="#highlights">→ ハイライトに詳述</a></p>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band wood"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／飛騨高山</span><span class="tag cat">家具・木工</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=hidasangyo.com&sz=64" alt="" />
+        飛騨産業 HIDA
+      </p>
+      <p class="sub">Instagramフォロワー3.6万人</p>
+      <p>国産家具大手。<strong>木工家・三谷龍二をはじめとする作家／デザイナーとのコラボ多数</strong>。「HIDA 高山店―森と暮らしの編集室」も展開。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://hidasangyo.com/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn ig" href="https://www.instagram.com/hidasangyo.official/" target="_blank" rel="noopener"><span class="icon">📷</span>@hidasangyo.official</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E9%A3%9B%E9%A8%A8%E7%94%A3%E6%A5%AD+%E5%AE%B6%E5%85%B7&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band wood"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／飛騨</span><span class="tag cat">家具・木工</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=nissin-mokkou.co.jp&sz=64" alt="" />
+        日進木工
+      </p>
+      <p>飛騨ヒノキを使ったクリアでミニマルな家具。オーダーシステムあり。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://www.nissin-mokkou.co.jp/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn ig" href="https://www.instagram.com/nissinfurniturecrafters/" target="_blank" rel="noopener"><span class="icon">📷</span>@nissinfurniturecrafters</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E6%97%A5%E9%80%B2%E6%9C%A8%E5%B7%A5+%E5%AE%B6%E5%85%B7&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band wood"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／飛騨高山</span><span class="tag cat">家具・木工</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=kashiwa.gr.jp&sz=64" alt="" />
+        柏木工（KASHIWA）
+      </p>
+      <p>飛騨高山の無垢材家具ブランド。Instagramフォロワー1.7万人。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://www.kashiwa.gr.jp/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn ig" href="https://www.instagram.com/kashiwa_mokkou/" target="_blank" rel="noopener"><span class="icon">📷</span>@kashiwa_mokkou</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E6%9F%8F%E6%9C%A8%E5%B7%A5+KASHIWA+%E5%AE%B6%E5%85%B7&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band wood"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／飛騨</span><span class="tag cat">家具・木工</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=shirakawa.co.jp&sz=64" alt="" />
+        シラカワ
+      </p>
+      <p>飛騨の家具メーカー。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://www.shirakawa.co.jp/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E3%82%B7%E3%83%A9%E3%82%AB%E3%83%AF+%E9%A3%9B%E9%A8%A8+%E5%AE%B6%E5%85%B7&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band wood"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／多治見</span><span class="tag cat">家具・木工</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=yamamokkou.com&sz=64" alt="" />
+        山本木工所
+      </p>
+      <p>多治見。無垢のオーダー家具・<strong>木製システムキッチン</strong>まで。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://yamamokkou.com/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E5%B1%B1%E6%9C%AC%E6%9C%A8%E5%B7%A5%E6%89%80+%E5%A4%9A%E6%B2%BB%E8%A6%8B+%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <h3>漆 — 飛騨春慶塗</h3>
+  <p style="color:var(--ink-mute);font-size:14px">1975年に経済産業省・伝統的工芸品指定。<strong>透漆（すきうるし）で木目を消さずに見せる</strong>のが最大の特徴 — 木の表情を残すという思想は、自然素材の家とも親和性が高い。</p>
+
+  <article class="card">
+    <div class="band urushi"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／飛騨高山</span><span class="tag cat">漆器</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=yamada-shunkei.com&sz=64" alt="" />
+        山田春慶店
+      </p>
+      <p>飛騨春慶塗の老舗。<strong>新世代の春慶塗</strong>として、伝統的な弁当箱・重箱に加え、時計／タンブラー／コーヒーカップ／ワイングラス／アクセサリーなど現代向けの製品も展開。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://www.yamada-shunkei.com/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn" href="https://store.yamada-shunkei.com/" target="_blank" rel="noopener"><span class="icon">🛒</span>オンラインストア</a>
+        <a class="btn ig" href="https://www.instagram.com/yamadashunkeiacstore/" target="_blank" rel="noopener"><span class="icon">📷</span>@yamadashunkeiacstore</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E5%B1%B1%E7%94%B0%E6%98%A5%E6%85%B6%E5%BA%97+%E9%A3%9B%E9%A8%A8%E6%98%A5%E6%85%B6%E5%A1%97&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band urushi"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／飛騨高山</span><span class="tag cat">漆器</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=fukuju-sikkiten.com&sz=64" alt="" />
+        福壽漆器店
+      </p>
+      <p>飛騨春慶塗本舗。伝統的工芸品の製造元。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://www.fukuju-sikkiten.com/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E7%A6%8F%E5%A3%BD%E6%BC%86%E5%99%A8%E5%BA%97+%E9%A3%9B%E9%A8%A8%E6%98%A5%E6%85%B6&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band urushi"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／飛騨高山</span><span class="tag cat">漆器</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=hida-shunkeinuri.com&sz=64" alt="" />
+        中山漆器
+      </p>
+      <p>飛騨春慶塗の製造・卸小売。盆など多数。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="https://www.hida-shunkeinuri.com/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E4%B8%AD%E5%B1%B1%E6%BC%86%E5%99%A8+%E9%A3%9B%E9%A8%A8%E6%98%A5%E6%85%B6&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="band urushi"></div>
+    <div class="card-body">
+      <div class="tags"><span class="tag gifu">岐阜／飛騨高山</span><span class="tag cat">漆器</span></div>
+      <p class="name">
+        <img class="favicon" src="https://www.google.com/s2/favicons?domain=genda.co.jp&sz=64" alt="" />
+        元田漆器
+      </p>
+      <p>飛騨春慶塗の老舗。</p>
+      <div class="actions-row">
+        <a class="btn primary" href="http://www.genda.co.jp/" target="_blank" rel="noopener"><span class="icon">🌐</span>公式サイト</a>
+        <a class="btn image" href="https://www.google.com/search?q=%E5%85%83%E7%94%B0%E6%BC%86%E5%99%A8+%E9%A3%9B%E9%A8%A8%E6%98%A5%E6%85%B6&tbm=isch" target="_blank" rel="noopener"><span class="icon">🖼</span>作品画像を見る</a>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section id="resources">
+  <h2><span class="num">04</span>使えるまとめサイト</h2>
+  <p style="color:var(--ink-soft)">「滋賀＋岐阜に絞った決定版サイト」は<strong>存在しなかった</strong>。だからこのページを作る価値があった。広く眺めるときは以下を組み合わせて。</p>
+
+  <details class="deep" open>
+    <summary>滋賀（信楽）系</summary>
+    <div>
+      <ul class="resources">
+        <li><a href="https://www.shigaraki-sakkaichi.com/" target="_blank" rel="noopener">信楽作家市 公式</a> ／ <a href="https://www.shigaraki-sakkaichi.com/exhibition2026.html" target="_blank" rel="noopener">2026出展者一覧</a> — 事実上の名鑑</li>
+        <li><a href="https://shigaraki-matsuri.org/" target="_blank" rel="noopener">信楽陶器まつり</a> — 老舗・窯元中心</li>
+        <li><a href="https://www.e-shigaraki.org/shoplist/shop-ceramics/" target="_blank" rel="noopener">信楽町観光協会 陶器ショップリスト</a></li>
+        <li><a href="https://www.sccp.jp/" target="_blank" rel="noopener">滋賀県立陶芸の森</a> ／ <a href="https://www.instagram.com/sccp_museum/" target="_blank" rel="noopener">公式Instagram @sccp_museum</a></li>
+        <li><a href="https://koushoji.jp/shiga-craftstore-handmade/" target="_blank" rel="noopener">滋賀Navi 作家ものの雑貨屋10選</a></li>
+        <li><a href="https://www.shiga-create.jp/moa/special/detail/id/231/cate/shop/" target="_blank" rel="noopener">おでかけmoa 滋賀のオススメ雑貨＆食器＆インテリア28選</a></li>
+        <li><a href="https://www.pref.shiga.lg.jp/ippan/shigotosangyou/kigyou/20017.html" target="_blank" rel="noopener">滋賀県公式「滋賀の伝統的工芸品」</a></li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="deep">
+    <summary>岐阜（美濃焼／飛騨）系</summary>
+    <div>
+      <ul class="resources">
+        <li><a href="https://shop.oribe-minoyaki.com/c/creator" target="_blank" rel="noopener">織部 Online Store 作家／窯元一覧</a> — 美濃焼を量で見るならここ</li>
+        <li><a href="https://shino-oribe.co.jp/pottery/" target="_blank" rel="noopener">道の駅 志野・織部 美濃焼作家・窯元紹介</a></li>
+        <li><a href="https://www.japanpotterynet.com/jp/user_data/sakka_all" target="_blank" rel="noopener">Japan Pottery Net 作家一覧</a></li>
+        <li><a href="https://kagu-koubou.com/gifu/" target="_blank" rel="noopener">岐阜の家具工房・木工所一覧（Ko-Bo-）</a></li>
+        <li><a href="https://aun-web.jp/" target="_blank" rel="noopener">aun web — 岐阜の作家を物語ベースで紹介</a></li>
+        <li><a href="https://story.nakagawa-masashichi.jp/" target="_blank" rel="noopener">中川政七商店 読みもの</a> — 美濃和紙・飛騨ガラス特集が深い</li>
+        <li><a href="https://www.instagram.com/oribehills/" target="_blank" rel="noopener">織部ヒルズ 公式Instagram @oribehills</a> — 土岐美濃焼まつり情報</li>
+        <li><a href="https://www.instagram.com/mokkou_hida/" target="_blank" rel="noopener">飛騨木工連合会 公式Instagram @mokkou_hida</a></li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="deep">
+    <summary>横断的に見たいとき</summary>
+    <div>
+      <ul class="resources">
+        <li><a href="https://uchill.jp/" target="_blank" rel="noopener">うちる</a> — 美濃焼・信楽焼の特集</li>
+        <li><a href="https://otonayaki.com/" target="_blank" rel="noopener">大人の焼き物</a> — 取扱作家の思想を丁寧に</li>
+        <li><a href="https://kohno-onlineshop.com/blog/" target="_blank" rel="noopener">KOHNOメディア</a> — 信楽焼・美濃焼それぞれおすすめ作家まとめ</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<!-- ============ QUESTIONS ============ -->
+<section id="questions">
+  <h2><span class="num">05</span>ふたりで答えたい5つの問い</h2>
+  <p style="color:var(--ink-soft)">このリストをスクロールしながら、どこかのタイミングで一緒に話してみてください。答えは <code style="background:var(--bg-2);padding:2px 6px;border-radius:4px;font-size:13px">09_立ち戻りポイント/</code> に蓄積していく前提。</p>
+  <ol class="questions">
+    <li>
+      <strong>「土地と繋がる」感覚はどこに宿る？</strong>
+      神永さん（imeca）の "琵琶湖の水草で色をつくる" と、安土さん（飛騨）の "山で吹くガラス"。同じ "土地もの" でも繋がり方の重さが違う。どちらがしっくり来る？両方欲しい？
+    </li>
+    <li>
+      <strong>"歳を重ねる" と "新品の美しさ" のどちらに惹かれる？</strong>
+      オークヴィレッジ100年家具の思想と、信楽の現代作家の "今この時の輝き"。両立できるけれど、どちらが軸？
+    </li>
+    <li>
+      <strong>作家との距離感は？</strong>
+      工房訪問で実際に会って買うのか、ギャラリー越しでよいのか。"買う" 行為そのものを体験にしたい？
+    </li>
+    <li>
+      <strong>食器は揃えたい？ 一点ずつ違うのが良い？</strong>
+      信楽・美濃の現代作家は単品で集めるスタイルが似合う。揃いの良さも魅力だけれど、こだわるならどちら？
+    </li>
+    <li>
+      <strong>照明だけは別格に投資する価値がある？</strong>
+      安土草多1点 vs 既製品10点。光は家の表情を決める "感覚レイヤー"（光・風・空気・視線の道）に直結する。
+    </li>
+  </ol>
+</section>
+
+<!-- ============ ACTIONS ============ -->
+<section id="actions">
+  <h2><span class="num">06</span>次のアクション</h2>
+  <table class="actions-table">
+    <thead>
+      <tr><th>#</th><th>アクション</th><th>期待される学び</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>信楽作家市2026に行く</strong><br/><span style="color:var(--ink-mute);font-size:12px">5/2〜5/5、本日5/5まで</span></td>
+        <td>100名超の作家を一気に見られる絶好機。来年でもよいが、行けるなら今すぐ。</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>飛騨高山に1泊2日</strong><br/><span style="color:var(--ink-mute);font-size:12px">オークヴィレッジ／飛騨産業／HIDA 高山店／安土草多</span></td>
+        <td>家具・照明・思想を一度に体感。</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>大津で glass imeca を訪ねる</strong></td>
+        <td>琵琶湖と暮らしを繋ぐ感覚の検証。</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>美濃市「あかり館 彩」へ</strong></td>
+        <td>和紙照明の実物の光量・質感を確認。</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><strong>信楽 → 多治見・土岐 → 高山 のルートを引く</strong></td>
+        <td>"滋賀＋岐阜" という構想の地理的現実性チェック。</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  <p>このページは Web 検索ベースの一次まとめです。屋号・代名・最新の活動状況は変わっている可能性があります。実際にコンタクト・訪問する前に各公式サイト／SNSで現況を確認してください。</p>
+  <p style="margin-top:8px;font-size:12px">
+    画像について：プレビュー画像は <a href="https://www.thum.io/" target="_blank" rel="noopener">thum.io</a> による公式サイトの自動スクリーンショットです。
+    Faviconは <code style="background:var(--bg-2);padding:1px 6px;border-radius:4px">google.com/s2/favicons</code> から取得。
+    作品画像は各「画像を見る」ボタンからGoogle画像検索で確認できます。
+  </p>
+  <p style="margin-top:16px">出典詳細は同フォルダの <code style="background:var(--bg-2);padding:2px 6px;border-radius:4px;font-size:12px">2026-05-05_滋賀岐阜の作家・工房リスト_v1.md</code> を参照。</p>
+  <p style="margin-top:24px;color:var(--ink-mute);font-size:11px;letter-spacing:.2em">— sako ｜ くらしから —</p>
+</footer>
+
+<a id="toTop" href="#top" aria-label="トップに戻る">↑</a>
+
+<script>
+  // Smooth scroll + show/hide back-to-top button
+  document.addEventListener('DOMContentLoaded',function(){
+    var t=document.getElementById('toTop');
+    var hero=document.querySelector('header.hero');
+    if(!hero||!t)return;
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        t.style.opacity=e.isIntersecting?'0':'1';
+        t.style.pointerEvents=e.isIntersecting?'none':'auto';
+      });
+    });
+    io.observe(hero);
+    t.style.transition='opacity .25s';
+    t.addEventListener('click',function(ev){
+      ev.preventDefault();
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+</script>
+
+</body>
+</html>
